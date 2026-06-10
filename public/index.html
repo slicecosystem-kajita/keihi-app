@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>経費精算システム - ログイン</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="login-container">
+    <h1>経費精算システム</h1>
+    
+    <div class="card">
+      <div id="message"></div>
+      
+      <form id="loginForm">
+        <div class="form-group">
+          <label for="username">ユーザー名</label>
+          <input type="text" id="username" name="username" required autocomplete="username">
+        </div>
+        
+        <div class="form-group">
+          <label for="password">パスワード</label>
+          <input type="password" id="password" name="password" required autocomplete="current-password">
+        </div>
+        
+        <button type="submit" class="btn btn-primary">ログイン</button>
+      </form>
+    </div>
+    
+    <div class="card" style="text-align: center; font-size: 0.85rem; color: #888;">
+      <p>初回ログイン: 管理者アカウント</p>
+      <p>ユーザー名: <strong>admin</strong> / パスワード: <strong>admin</strong></p>
+    </div>
+  </div>
+  
+  <script src="js/app.js"></script>
+  <script src="js/login.js"></script>
+</body>
+</html>

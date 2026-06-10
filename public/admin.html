@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>経費精算システム - 管理画面</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <h1>経費精算システム</h1>
+    <div class="user-info">読み込み中...</div>
+  </header>
+  
+  <main>
+    <div class="page-title">管理画面</div>
+    
+    <div id="message"></div>
+    
+    <!-- Google Drive Status -->
+    <div class="card" id="driveCard">
+      <h2>Google Drive連携</h2>
+      <div id="driveStatus">
+        <p class="alert alert-info">読み込み中...</p>
+      </div>
+    </div>
+    
+    <!-- CSV Export -->
+    <div class="card">
+      <h2>CSV出力</h2>
+      <div class="filter-row">
+        <input type="date" id="startDate" placeholder="開始日">
+        <input type="date" id="endDate" placeholder="終了日">
+        <button class="btn btn-success" onclick="downloadCSV()">CSVダウンロード</button>
+      </div>
+    </div>
+    
+    <!-- Monthly Summary -->
+    <div class="card">
+      <h2>月別集計・印刷</h2>
+      <div class="filter-row">
+        <input type="month" id="summaryMonth" value="">
+        <button class="btn btn-success" onclick="loadMonthlySummary()" style="width: auto;">集計表示</button>
+        <button class="btn btn-primary" onclick="printSummary()" style="width: auto; margin-left: auto;">PDF出力 / 印刷</button>
+      </div>
+      
+      <div id="summaryContainer" style="margin-top: 1rem;">
+        <div class="empty-state">月を選択して「集計表示」をクリックしてください</div>
+      </div>
+    </div>
+    
+    <!-- Expense List -->
+    <div class="card">
+      <h2>経費一覧</h2>
+      <div class="table-container">
+        <table id="expenseTable">
+          <thead>
+            <tr>
+              <th>日付</th>
+              <th>科目</th>
+              <th>金額</th>
+              <th>用途</th>
+              <th>支払先</th>
+              <th>領収書</th>
+              <th>登録者</th>
+            </tr>
+          </thead>
+          <tbody id="expenseBody">
+            <tr><td colspan="7" class="empty-state">読み込み中...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    
+    <!-- User Management -->
+    <div class="card">
+      <h2>ユーザー管理</h2>
+      <div class="admin-actions">
+        <button class="btn btn-primary" onclick="showUserModal()" style="width: auto;">ユーザーを追加</button>
+      </div>
+      <div class="table-container">
+        <table id="userTable">
+          <thead>
+            <tr>
+              <th>ユーザー名</th>
+              <th>権限</th>
+              <th>操作</th>
+            </tr>
+          </thead>
+          <tbody id="userBody">
+            <tr><td colspan="3" class="empty-state">読み込み中...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+  
+  <!-- User Modal -->
+  <div id="userModal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>ユーザーを追加</h3>
+        <span class="close" onclick="hideUserModal()">&times;</span>
+      </div>
+      <form id="userForm">
+        <div class="form-group">
+          <label for="newUsername">ユーザー名</label>
+          <input type="text" id="newUsername" required>
+        </div>
+        <div class="form-group">
+          <label for="newPassword">パスワード</label>
+          <input type="password" id="newPassword" required>
+        </div>
+        <div class="form-group">
+          <label for="newRole">権限</label>
+          <select id="newRole">
+            <option value="user">一般ユーザー</option>
+            <option value="admin">管理者</option>
+          </select>
+        </div>
+        <button type="submit" class="btn btn-primary">作成</button>
+      </form>
+    </div>
+  </div>
+  
+  <script src="js/app.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

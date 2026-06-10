@@ -19,15 +19,31 @@ const GOOGLE_CLIENT_ID = process.env.GOOGLE_CLIENT_ID;
 const GOOGLE_CLIENT_SECRET = process.env.GOOGLE_CLIENT_SECRET;
 const REDIRECT_URI = `http://localhost:${PORT}/auth/google/callback`;
 
-// Service account setup - support both file and env variable
+// Service account setup - support env variable, local file, or Render secret file
 let serviceAccount;
 if (process.env.GOOGLE_SERVICE_ACCOUNT_JSON) {
   serviceAccount = JSON.parse(process.env.GOOGLE_SERVICE_ACCOUNT_JSON);
   console.log('Loaded service account from environment variable');
 } else {
-  const serviceAccountPath = path.join(__dirname, 'service-account.json');
-  serviceAccount = require(serviceAccountPath);
-  console.log('Loaded service account from file');
+  // Try multiple paths for local and Render.com
+  const possiblePaths = [
+    path.join(__dirname, 'service-account.json'),
+    '/etc/secrets/service-account.json',
+    '/opt/render/project/src/service-account.json'
+  ];
+  
+  for (const p of possiblePaths) {
+    if (fs.existsSync(p)) {
+      serviceAccount = require(p);
+      console.log('Loaded service account from file:', p);
+      break;
+    }
+  }
+  
+  if (!serviceAccount) {
+    console.error('ERROR: service-account.json not found in any path');
+    console.error('Searched paths:', possiblePaths);
+  }
 }
 
 // Token storage

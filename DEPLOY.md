@@ -38,8 +38,8 @@ PORT=10000
 SPREADSHEET_ID=19CxtglzJeknykCyIcK5ubcG-RDLHbDrdpQ6O-XD9lCE
 DRIVE_FOLDER_ID=1wKjY4Ahef4hAP_JQUlXXjuzh9A8hDVlV
 SESSION_SECRET=keihi_app_secret_2024
-GOOGLE_CLIENT_ID=20474094445-rlrvsb00htqco8t5oakag7il9c8h11b7.apps.googleusercontent.com
-GOOGLE_CLIENT_SECRET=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
+GOOGLE_CLIENT_ID=your-client-id.apps.googleusercontent.com
+GOOGLE_CLIENT_SECRET=your-client-secret
 ```
 
 ### ステップ4: サービスアカウントキーの設定

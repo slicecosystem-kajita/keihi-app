@@ -472,6 +472,39 @@ app.get('/api/expenses/summary', requireAuth, async (req, res) => {
   }
 });
 
+// Delete expense (admin only)
+app.delete('/api/expense/:rowIndex', requireAdmin, async (req, res) => {
+  const { rowIndex } = req.params;
+  const index = parseInt(rowIndex);
+  
+  if (isNaN(index) || index < 0) {
+    return res.status(400).json({ error: '無効な行番号です' });
+  }
+  
+  try {
+    const expenseSheet = doc.sheetsByTitle['経費データ'];
+    const rows = await expenseSheet.getRows();
+    
+    if (index >= rows.length) {
+      return res.status(404).json({ error: 'データが見つかりません' });
+    }
+    
+    const target = rows[index];
+    const deletedInfo = {
+      date: target._rawData?.[0] || target.日付,
+      amount: target._rawData?.[2] || target.金額,
+      registeredBy: target._rawData?.[6] || target.登録者
+    };
+    
+    await target.delete();
+    console.log('Expense deleted:', deletedInfo);
+    res.json({ success: true, message: '経費データを削除しました', deleted: deletedInfo });
+  } catch (err) {
+    console.error('Delete expense error:', err);
+    res.status(500).json({ error: '削除に失敗しました' });
+  }
+});
+
 // ---------- ADMIN API ----------
 
 app.get('/api/admin/users', requireAdmin, async (req, res) => {

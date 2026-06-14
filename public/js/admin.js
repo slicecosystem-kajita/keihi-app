@@ -64,7 +64,7 @@ async function loadExpenses() {
       return;
     }
     
-    tbody.innerHTML = data.expenses.map(exp => `
+    tbody.innerHTML = data.expenses.map((exp, index) => `
       <tr>
         <td>${formatDate(exp.date)}</td>
         <td>${exp.category}</td>
@@ -73,6 +73,7 @@ async function loadExpenses() {
         <td>${exp.payee}</td>
         <td><a href="${exp.imageUrl}" target="_blank" class="img-link">表示</a></td>
         <td>${exp.registeredBy}</td>
+        <td><button class="btn btn-danger" onclick="deleteExpense(${index})">削除</button></td>
       </tr>
     `).join('');
   } catch (err) {
@@ -181,6 +182,63 @@ document.getElementById('userForm').addEventListener('submit', async (e) => {
     btn.textContent = '作成';
   }
 });
+
+// Delete expense with double confirmation
+async function deleteExpense(rowIndex) {
+  // Get current expense data for confirmation
+  const tableRows = document.querySelectorAll('#expenseBody tr');
+  const targetRow = tableRows[rowIndex];
+  if (!targetRow) return;
+  
+  const cells = targetRow.querySelectorAll('td');
+  const date = cells[0]?.textContent || '';
+  const category = cells[1]?.textContent || '';
+  const amount = cells[2]?.textContent || '';
+  const purpose = cells[3]?.textContent || '';
+  const registeredBy = cells[6]?.textContent || '';
+  
+  // First confirmation
+  const firstConfirm = window.confirm(
+    `以下の経費データを削除しようとしています。\n\n` +
+    `日付: ${date}\n` +
+    `科目: ${category}\n` +
+    `金額: ${amount}\n` +
+    `用途: ${purpose}\n` +
+    `登録者: ${registeredBy}\n\n` +
+    `本当に削除しますか？\nこの操作は元に戻せません。`
+  );
+  
+  if (!firstConfirm) return;
+  
+  // Second confirmation - type required
+  const secondConfirm = window.confirm(
+    `最終確認です。\n\n` +
+    `経費データ「${date} ${category} ${amount}」を完全に削除します。\n` +
+    `この操作は取り消せません。\n\n` +
+    `削除する場合は「OK」を押してください。`
+  );
+  
+  if (!secondConfirm) return;
+  
+  try {
+    const res = await fetch(`/api/expense/${rowIndex}`, {
+      method: 'DELETE'
+    });
+    
+    const data = await res.json();
+    
+    if (res.ok) {
+      showMessage('message', data.message || '経費データを削除しました', 'success');
+      loadExpenses();
+      loadMonthlySummary();
+    } else {
+      showMessage('message', data.error || '削除に失敗しました', 'error');
+    }
+  } catch (err) {
+    console.error('Delete expense error:', err);
+    showMessage('message', '通信エラーが発生しました', 'error');
+  }
+}
 
 // Delete user
 async function deleteUser(username) {
